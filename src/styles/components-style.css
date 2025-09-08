@@ -138,10 +138,34 @@ button:hover {
 
     width: 100%;
     height: 50%;
+    position: relative;
 }
 
 .cutLine {
     border: 1px dashed black;
+}
+
+.actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+}
+
+.actions > button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    cursor: pointer;
+}
+
+.actions > button:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
 }
 
 .sheet-content h1 {
@@ -177,6 +201,16 @@ button:hover {
     margin-bottom: 0.7rem;
 }
 
+.editable[contenteditable="true"] {
+    outline: 2px dashed var(--button-color);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.sheet-preview .sheet-content + .sheet-content {
+    border-top: 1px dashed #000;
+}
+
 @media print {
     @page {
         margin: 0;
@@ -202,6 +236,10 @@ button:hover {
 
     .sheet-content {
         height: calc(297mm/2);
+    }
+
+    .actions {
+        display: none;
     }
 
     .sheet-content h1 {
