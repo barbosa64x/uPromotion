@@ -1,10 +1,54 @@
 const previewcontent = document.getElementById('previewcontent-main')
-let currentPage = previewcontent.querySelector('.sheet-preview:first-child')
 
+export function renderPromotions(promotions) {
+    previewcontent.innerHTML = ''
 
-export function CreatePromotion(_title, _date, _description, _price, _unit) {
+    let currentPage = document.createElement('div')
+    currentPage.classList.add('sheet-preview')
+    previewcontent.appendChild(currentPage)
+
+    let itemsInPage = 0
+
+    promotions.forEach(promotion => {
+        if (itemsInPage >= 2) {
+            currentPage = document.createElement('div')
+            currentPage.classList.add('sheet-preview')
+            previewcontent.appendChild(currentPage)
+            itemsInPage = 0
+        }
+
+        currentPage.appendChild(createPromotionElement(promotion))
+        itemsInPage++
+    })
+
+    // If there are no promotions, we already appended one empty page above.
+}
+
+export function createPromotionElement(promotion) {
+    const { id, title: _title, dateRange: _date, description: _description, price: _price, unit: _unit } = promotion
+
     const content = document.createElement('div')
     content.classList.add('sheet-content')
+    content.dataset.id = String(id)
+
+    const actions = document.createElement('div')
+    actions.classList.add('actions')
+
+    const duplicateButton = document.createElement('button')
+    duplicateButton.type = 'button'
+    duplicateButton.setAttribute('data-action', 'duplicate')
+    duplicateButton.setAttribute('aria-label', 'Duplicar promoção')
+    duplicateButton.textContent = '⎘'
+    actions.appendChild(duplicateButton)
+
+    const deleteButton = document.createElement('button')
+    deleteButton.type = 'button'
+    deleteButton.setAttribute('data-action', 'delete')
+    deleteButton.setAttribute('aria-label', 'Remover promoção')
+    deleteButton.textContent = '✕'
+    actions.appendChild(deleteButton)
+
+    content.appendChild(actions)
 
     const title = document.createElement('h1')
     title.innerText = _title
@@ -39,13 +83,5 @@ export function CreatePromotion(_title, _date, _description, _price, _unit) {
     unit.classList.add('editable')
     divUnit.appendChild(unit)
 
-    if(currentPage.children.length < 2) {
-        currentPage.appendChild(content)
-    } else {
-        const newPage = document.createElement('div')
-        newPage.classList.add('sheet-preview')
-        newPage.appendChild(content)
-        previewcontent.appendChild(newPage)
-        currentPage = newPage
-    }
+    return content
 }
